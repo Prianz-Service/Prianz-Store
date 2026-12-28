@@ -419,55 +419,116 @@ footer p{font-size:12px;color:var(--muted)}
 </footer>
 
 <script>
-const WA="6289670331166";
+document.addEventListener("DOMContentLoaded", function () {
+  const WA = "6289670331166";
 
-function sendOrder(detail){
- const message=
- "Halo PRIANZ STORE! Saya ingin memesan layanan:%0A%0A"+
- encodeURIComponent(detail)+
- "%0A%0AMohon informasi ketersediaan dan konfirmasi pesanan.";
- window.open("https://wa.me/"+WA+"?text="+message,"_blank");
-}
+  // Fungsi pemesanan WhatsApp
+  function sendOrder(detail) {
+    const message =
+      "Halo PRIANZ STORE!\n\n" +
+      "Saya ingin memesan:\n" +
+      detail +
+      "\n\nMohon konfirmasi pesanan saya.";
 
-// Semua tombol pesanan menggunakan fungsi WhatsApp yang sama.
-document.querySelectorAll("[data-order]").forEach(button=>{
- button.addEventListener("click",()=>{
-  sendOrder(button.getAttribute("data-order"));
- });
+    const url =
+      "https://wa.me/" + WA +
+      "?text=" + encodeURIComponent(message);
+
+    window.location.href = url;
+  }
+
+  // Tombol pemesanan layanan
+  document.querySelectorAll("[data-order]").forEach(function(button) {
+    button.addEventListener("click", function() {
+      sendOrder(button.getAttribute("data-order"));
+    });
+  });
+
+  // Tombol pemesanan IF / Primo
+  const ifButton = document.getElementById("ifOrder");
+
+  if (ifButton) {
+    ifButton.addEventListener("click", function() {
+      const qty = document.getElementById("ifQty");
+      const type = document.getElementById("ifType");
+
+      if (!qty || !type) {
+        alert("Form IF belum lengkap.");
+        return;
+      }
+
+      sendOrder("Farming " + qty.value + " IF - Tipe " + type.value);
+    });
+  }
+
+  // Pencarian katalog
+  const search = document.getElementById("search");
+  const cards = document.querySelectorAll(".searchable");
+  const empty = document.getElementById("empty");
+
+  let currentFilter = "all";
+
+  function filterCards() {
+    const keyword = search ? search.value.toLowerCase().trim() : "";
+    let count = 0;
+
+    cards.forEach(function(card) {
+      const category = card.dataset.category || "";
+      const name = card.dataset.name || "";
+      const content = (card.innerText + " " + name).toLowerCase();
+
+      const matchCategory =
+        currentFilter === "all" ||
+        category === currentFilter;
+
+      const matchText = content.includes(keyword);
+      const visible = matchCategory && matchText;
+
+      card.style.display = visible ? "" : "none";
+
+      if (visible) count++;
+    });
+
+    if (empty) {
+      empty.style.display = count === 0 ? "block" : "none";
+    }
+  }
+
+  if (search) {
+    search.addEventListener("input", filterCards);
+  }
+
+  // Tombol filter kategori
+  document.querySelectorAll(".filter").forEach(function(button) {
+    button.addEventListener("click", function() {
+      document.querySelectorAll(".filter").forEach(function(item) {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      currentFilter = button.dataset.filter || "all";
+
+      filterCards();
+    });
+  });
+
+  // Menu navigasi HP
+  const menu = document.getElementById("menu");
+  const nav = document.getElementById("navlinks");
+
+  if (menu && nav) {
+    menu.addEventListener("click", function() {
+      nav.classList.toggle("open");
+    });
+  }
+
+  // Tahun footer
+  const year = document.getElementById("year");
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
 });
-
-// Pemesanan IF / Primo.
-document.getElementById("ifOrder").addEventListener("click",()=>{
- const qty=document.getElementById("ifQty").value;
- const type=document.getElementById("ifType").value;
- sendOrder("Farming "+qty+" - tipe "+type);
-});
-
-// Filter dan pencarian seluruh katalog.
-let currentFilter="all";
-const search=document.getElementById("search");
-const cards=[...document.querySelectorAll(".searchable")];
-
-function filterCards(){
- const keyword=search.value.toLowerCase().trim();
- let count=0;
- cards.forEach(card=>{
-  const category=card.dataset.category;
-  const content=(card.innerText+" "+card.dataset.name).toLowerCase();
-  const matchCategory=currentFilter==="all"||category===currentFilter;
-  const matchText=content.includes(keyword);
-  const visible=matchCategory&&matchText;
-  card.style.display=visible?"":"none";
-  if(visible)count++;
- });
- document.getElementById("empty").style.display=count?"none":"block";
-}
-
-search.addEventListener("input",filterCards);
-document.querySelectorAll(".filter").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
-  button.classList.add("active");
-  currentFilter=button.dataset.filter;
-  filterCards();
-  if(currentFilter==="quest"||curr
+</script>
+</body>
+</html>
