@@ -420,7 +420,7 @@ footer p{font-size:12px;color:var(--muted)}
 document.addEventListener("DOMContentLoaded", function () {
   const WA = "6289670331166";
 
-  // Fungsi pemesanan WhatsApp
+  // Pesan lewat WhatsApp (untuk Quest yang harganya perlu dikonfirmasi)
   function sendOrder(detail) {
     const message =
       "Halo PRIANZ STORE!\n\n" +
@@ -432,10 +432,35 @@ document.addEventListener("DOMContentLoaded", function () {
       "https://wa.me/" + WA + "?text=" + encodeURIComponent(message);
   }
 
+  // Bayar lewat Midtrans
+  async function bayar(order) {
+    const nama = prompt("Nama kamu:");
+    if (!nama) return;
+    const wa = prompt("Nomor WhatsApp:");
+    if (!wa) return;
+
+    try {
+      const r = await fetch("/api/create-payment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...order, nama, wa })
+      });
+      const data = await r.json();
+      if (!data.redirect_url) {
+        throw new Error(data.error || (data.error_messages || []).join(", ") || "Transaksi gagal dibuat");
+      }
+      window.location.href = data.redirect_url;
+    } catch (e) {
+      alert("Gagal: " + e.message);
+    }
+  }
+
   // Tombol pemesanan layanan
   document.querySelectorAll("[data-order]").forEach(function(button) {
     button.addEventListener("click", function() {
-      sendOrder(button.getAttribute("data-order"));
+      const detail = button.getAttribute("data-order");
+      if (detail.includes("konfirmasi")) return sendOrder(detail);
+      bayar({ item: detail.replace(/ Rp[\d.]+$/, "") });
     });
   });
 
@@ -443,92 +468,4 @@ document.addEventListener("DOMContentLoaded", function () {
   const ifQty = document.getElementById("ifQty");
   const ifType = document.getElementById("ifType");
   const ifTotal = document.getElementById("ifTotal");
-  const hargaIF = { Low: 3000, High: 5000 };
-
-  // Buat pilihan 1 sampai 150 otomatis
-  for (let i = 1; i <= 150; i++) {
-    ifQty.add(new Option(i + " IF", i));
-  }
-
-  function hitungTotal() {
-    const total = Number(ifQty.value) * hargaIF[ifType.value];
-    return "Rp" + total.toLocaleString("id-ID");
-  }
-
-  function tampilkanTotal() {
-    ifTotal.textContent = hitungTotal();
-  }
-
-  ifQty.addEventListener("change", tampilkanTotal);
-  ifType.addEventListener("change", tampilkanTotal);
-  tampilkanTotal();
-
-  document.getElementById("ifOrder").addEventListener("click", function() {
-    sendOrder(
-      "Farming " + ifQty.value + " IF - Tipe " + ifType.value +
-      "\nTotal: " + hitungTotal()
-    );
-  });
-
-  // Pencarian katalog
-  const search = document.getElementById("search");
-  const cards = document.querySelectorAll(".searchable");
-  const empty = document.getElementById("empty");
-
-  let currentFilter = "all";
-
-  function filterCards() {
-    const keyword = search.value.toLowerCase().trim();
-    let count = 0;
-
-    cards.forEach(function(card) {
-      const category = card.dataset.category || "";
-      const name = card.dataset.name || "";
-      const content = (card.innerText + " " + name).toLowerCase();
-
-      const visible =
-        (currentFilter === "all" || category === currentFilter) &&
-        content.includes(keyword);
-
-      card.style.display = visible ? "" : "none";
-      if (visible) count++;
-    });
-
-    // Filter IF / Primo: arahkan ke bagian IF, bukan "tidak ditemukan"
-    empty.style.display =
-      count === 0 && currentFilter !== "primo" ? "block" : "none";
-  }
-
-  search.addEventListener("input", filterCards);
-
-  // Tombol filter kategori
-  document.querySelectorAll(".filter").forEach(function(button) {
-    button.addEventListener("click", function() {
-      document.querySelectorAll(".filter").forEach(function(item) {
-        item.classList.remove("active");
-      });
-
-      button.classList.add("active");
-      currentFilter = button.dataset.filter || "all";
-      filterCards();
-
-      if (currentFilter === "primo") {
-        document.getElementById("primo").scrollIntoView();
-      }
-    });
-  });
-
-  // Menu navigasi HP
-  const menu = document.getElementById("menu");
-  const nav = document.getElementById("navlinks");
-
-  menu.addEventListener("click", function() {
-    nav.classList.toggle("open");
-  });
-
-  // Tahun footer
-  document.getElementById("year").textContent = new Date().getFullYear();
-});
-</script>
-</body>
-</html>
+  const harga
