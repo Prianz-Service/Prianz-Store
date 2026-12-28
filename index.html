@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIANZ STORE | Gaming Services</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#080e19;
+  color:#edf2fa;
+  font-family:Arial,sans-serif;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 8%;
+  background:#0d1728;
+  border-bottom:1px solid #26364d;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
+.logo span{color:#8da9c9}
+nav a{
+  color:#c5d1e0;
+  text-decoration:none;
+  margin-left:22px;
+  font-size:14px;
+}
+.hero{
+  padding:100px 8%;
+  background:linear-gradient(110deg,#101e33,#080e19);
+}
+.hero small{color:#91a9c5;letter-spacing:4px}
+.hero h1{font-size:clamp(38px,6vw,68px);margin:20px 0}
+.hero h1 span{color:#91a9c5}
+.hero p{color:#aab8ca;line-height:1.8;max-width:550px}
+.btn{
+  display:inline-block;
+  margin-top:28px;
+  padding:14px 25px;
+  background:#dce6f2;
+  color:#101b2c;
+  text-decoration:none;
+  border-radius:5px;
+  font-weight:bold;
+}
+section{padding:65px 8%}
+.section-title{font-size:30px;margin-bottom:12px}
+.subtitle{color:#91a0b4;margin-bottom:30px}
+.categories{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.card{
+  background:#111d30;
+  border:1px solid #293b55;
+  border-radius:12px;
+  overflow:hidden;
+  transition:.2s;
+}
+.card:hover{transform:translateY(-5px);border-color:#91a9c5}
+.card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+}
+.card-content{padding:22px}
+.card h3{margin-bottom:12px}
+.card p{color:#aab8ca;font-size:14px;line-height:1.7}
+.price{color:#b6cce5;font-weight:bold;margin-top:15px}
+.order{
+  display:block;
+  text-align:center;
+  padding:12px;
+  margin-top:18px;
+  background:#dce6f2;
+  color:#101b2c;
+  text-decoration:none;
+  border-radius:5px;
+  font-weight:bold;
+}
+.banner{
+  background:#111d30;
+  border:1px solid #293b55;
+  padding:35px;
+  border-radius:12px;
+  text-align:center;
+}
+footer{
+  background:#060b13;
+  padding:35px 8%;
+  text-align:center;
+  color:#8595aa;
+  line-height:2;
+  font-size:13px;
+}
+@media(max-width:600px){
+  header{padding:18px 5%;flex-wrap:wrap;gap:15px}
+  nav a{margin-left:12px;font-size:12px}
+  .hero{padding:75px 6%}
+  section{padding:50px 6%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">PRIANZ<span> STORE</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Layanan</a>
+    <a href="#contact">Kontak</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <small>PREMIUM GAMING SERVICES</small>
+  <h1>LEVEL UP YOUR<br><span>GAMING EXPERIENCE.</span></h1>
+  <p>
+    Selamat datang di PRIANZ STORE.
+    Tempat layanan gaming terpercaya untuk
+    membantu perjalanan gaming kamu.
+  </p>
+  <a class="btn" href="#services">JELAJAHI LAYANAN</a>
+</div>
+
+<section id="services">
+  <h2 class="section-title">Layanan Kami</h2>
+  <p class="subtitle">Pilih layanan gaming favoritmu.</p>
+
+  <div class="categories">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700" alt="Gaming">
+      <div class="card-content">
+        <h3>Genshin Impact</h3>
+        <p>Joki eksplorasi, Archon Quest,
+        Story Quest dan farming material.</p>
+        <div class="price">Mulai dari Rp -</div>
+        <a class="order" href="https://wa.me/6280000000000?text=Halo%20PRIANZ%20STORE%2C%20saya%20ingin%20joki%20Genshin">
+        PESAN SEKARANG
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700" alt="Gaming">
+      <div class="card-content">
+        <h3>Mobile Legends</h3>
+        <p>Layanan gaming Mobile Legends.
+        Hubungi admin untuk informasi layanan.</p>
+        <div class="price">Hubungi Admin</div>
+        <a class="order" href="https://wa.me/6280000000000?text=Halo%20PRIANZ%20STORE%2C%20saya%20ingin%20bertanya%20layanan%20ML">
+        PESAN SEKARANG
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="banner">
+    <h2>WHY PRIANZ STORE?</h2>
+    <p style="color:#aab8ca;margin-top:15px;line-height:1.8">
+      Pelayanan profesional, komunikasi jelas,
+      dan proses pengerjaan yang transparan.
+    </p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="banner">
+    <h2>NEED HELP?</h2>
+    <p style="color:#aab8ca;margin-top:12px">
+      Hubungi admin PRIANZ STORE untuk pemesanan.
+    </p>
+    <a class="btn" href="https://wa.me/6280000000000">
+      HUBUNGI WHATSAPP
+    </a>
+  </div>
+</section>
+
+<footer>
+  <h3>PRIANZ STORE</h3>
+  Premium Gaming Services<br>
+  © 2026 PRIANZ STORE. All Rights Reserved.
+</footer>
+
+</body>
+</html>
