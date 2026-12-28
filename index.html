@@ -114,8 +114,9 @@ td:first-child{text-align:left}
 td strong{color:var(--gold)}
 select{
  width:100%;padding:10px;background:#101831;color:white;
- border:1px solid var(--line);border-radius:7px;margin-top:8px;
+ border:1px solid var(--line);border-radius:7px;margin:8px 0;
 }
+.if-total{margin-top:8px;font-size:15px}
 .mabar{
  border:1px solid #8065b1;border-radius:18px;padding:35px;
  background:radial-gradient(circle at 90% 20%,#49366c,#121a3a 65%);
@@ -337,7 +338,7 @@ footer p{font-size:12px;color:var(--muted)}
   <div class="heading">
    <small>✦ PRICE LIST 03</small>
    <h2>Farming IF / Primo</h2>
-   <p>Pilih jumlah dan tipe layanan Low atau High.</p>
+   <p>Pilih jumlah 1–150 IF dan tipe layanan Low atau High.</p>
   </div>
   <div class="table-wrap">
    <table>
@@ -347,23 +348,20 @@ footer p{font-size:12px;color:var(--muted)}
      <tr><td>10 IF</td><td>Rp30.000</td><td>Rp50.000</td></tr>
      <tr><td>50 IF</td><td>Rp150.000</td><td>Rp250.000</td></tr>
      <tr><td>100 IF</td><td>Rp300.000</td><td>Rp500.000</td></tr>
+     <tr><td>150 IF</td><td>Rp450.000</td><td>Rp750.000</td></tr>
     </tbody>
    </table>
   </div>
   <div class="card" style="margin-top:20px">
    <h3>Pesan Farming IF / Primo</h3>
-   <label>Jumlah IF</label>
-   <select id="ifQty">
-    <option value="1 IF">1 IF</option>
-    <option value="10 IF">10 IF</option>
-    <option value="50 IF">50 IF</option>
-    <option value="100 IF">100 IF</option>
-   </select>
-   <label>Tipe layanan</label>
+   <label for="ifQty">Jumlah IF (1–150)</label>
+   <select id="ifQty"></select>
+   <label for="ifType">Tipe layanan</label>
    <select id="ifType">
-    <option value="Low">Low</option>
-    <option value="High">High</option>
+    <option value="Low">Low (Rp3.000 / IF)</option>
+    <option value="High">High (Rp5.000 / IF)</option>
    </select>
+   <div class="price if-total"><span>Total harga</span><strong id="ifTotal">Rp3.000</strong></div>
    <button class="order" id="ifOrder">PESAN FARMING IF / PRIMO</button>
   </div>
  </div>
@@ -430,11 +428,8 @@ document.addEventListener("DOMContentLoaded", function () {
       detail +
       "\n\nMohon konfirmasi pesanan saya.";
 
-    const url =
-      "https://wa.me/" + WA +
-      "?text=" + encodeURIComponent(message);
-
-    window.location.href = url;
+    window.location.href =
+      "https://wa.me/" + WA + "?text=" + encodeURIComponent(message);
   }
 
   // Tombol pemesanan layanan
@@ -444,22 +439,36 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // Tombol pemesanan IF / Primo
-  const ifButton = document.getElementById("ifOrder");
+  // Pemesanan IF / Primo (1 - 150)
+  const ifQty = document.getElementById("ifQty");
+  const ifType = document.getElementById("ifType");
+  const ifTotal = document.getElementById("ifTotal");
+  const hargaIF = { Low: 3000, High: 5000 };
 
-  if (ifButton) {
-    ifButton.addEventListener("click", function() {
-      const qty = document.getElementById("ifQty");
-      const type = document.getElementById("ifType");
-
-      if (!qty || !type) {
-        alert("Form IF belum lengkap.");
-        return;
-      }
-
-      sendOrder("Farming " + qty.value + " IF - Tipe " + type.value);
-    });
+  // Buat pilihan 1 sampai 150 otomatis
+  for (let i = 1; i <= 150; i++) {
+    ifQty.add(new Option(i + " IF", i));
   }
+
+  function hitungTotal() {
+    const total = Number(ifQty.value) * hargaIF[ifType.value];
+    return "Rp" + total.toLocaleString("id-ID");
+  }
+
+  function tampilkanTotal() {
+    ifTotal.textContent = hitungTotal();
+  }
+
+  ifQty.addEventListener("change", tampilkanTotal);
+  ifType.addEventListener("change", tampilkanTotal);
+  tampilkanTotal();
+
+  document.getElementById("ifOrder").addEventListener("click", function() {
+    sendOrder(
+      "Farming " + ifQty.value + " IF - Tipe " + ifType.value +
+      "\nTotal: " + hitungTotal()
+    );
+  });
 
   // Pencarian katalog
   const search = document.getElementById("search");
@@ -469,7 +478,7 @@ document.addEventListener("DOMContentLoaded", function () {
   let currentFilter = "all";
 
   function filterCards() {
-    const keyword = search ? search.value.toLowerCase().trim() : "";
+    const keyword = search.value.toLowerCase().trim();
     let count = 0;
 
     cards.forEach(function(card) {
@@ -477,26 +486,20 @@ document.addEventListener("DOMContentLoaded", function () {
       const name = card.dataset.name || "";
       const content = (card.innerText + " " + name).toLowerCase();
 
-      const matchCategory =
-        currentFilter === "all" ||
-        category === currentFilter;
-
-      const matchText = content.includes(keyword);
-      const visible = matchCategory && matchText;
+      const visible =
+        (currentFilter === "all" || category === currentFilter) &&
+        content.includes(keyword);
 
       card.style.display = visible ? "" : "none";
-
       if (visible) count++;
     });
 
-    if (empty) {
-      empty.style.display = count === 0 ? "block" : "none";
-    }
+    // Filter IF / Primo: arahkan ke bagian IF, bukan "tidak ditemukan"
+    empty.style.display =
+      count === 0 && currentFilter !== "primo" ? "block" : "none";
   }
 
-  if (search) {
-    search.addEventListener("input", filterCards);
-  }
+  search.addEventListener("input", filterCards);
 
   // Tombol filter kategori
   document.querySelectorAll(".filter").forEach(function(button) {
@@ -507,8 +510,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
       button.classList.add("active");
       currentFilter = button.dataset.filter || "all";
-
       filterCards();
+
+      if (currentFilter === "primo") {
+        document.getElementById("primo").scrollIntoView();
+      }
     });
   });
 
@@ -516,18 +522,12 @@ document.addEventListener("DOMContentLoaded", function () {
   const menu = document.getElementById("menu");
   const nav = document.getElementById("navlinks");
 
-  if (menu && nav) {
-    menu.addEventListener("click", function() {
-      nav.classList.toggle("open");
-    });
-  }
+  menu.addEventListener("click", function() {
+    nav.classList.toggle("open");
+  });
 
   // Tahun footer
-  const year = document.getElementById("year");
-
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
+  document.getElementById("year").textContent = new Date().getFullYear();
 });
 </script>
 </body>
