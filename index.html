@@ -5,166 +5,454 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d24">
 <title>PRIANZ STORE | Anime Fantasy</title>
+
 <style>
-:root{
- --bg:#080d24;--panel:#111a38;--panel2:#19254b;
- --gold:#f4d38b;--blue:#8cc9ef;--purple:#c4a2ff;
- --white:#f5f5ff;--muted:#b8c4df;--line:#35446d;
+:root {
+ --bg:#080d24;
+ --panel:#111a38;
+ --panel2:#19254b;
+ --gold:#f4d38b;
+ --blue:#8cc9ef;
+ --purple:#c4a2ff;
+ --white:#f5f5ff;
+ --muted:#b8c4df;
+ --line:#35446d;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;background:var(--bg);color:var(--white);
- font-family:Arial,sans-serif;line-height:1.6;
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+ margin:0;
+ background:var(--bg);
+ color:var(--white);
+ font-family:Arial,sans-serif;
+ line-height:1.6;
 }
-a{text-decoration:none;color:inherit}
-button,input,select{font:inherit}
-.wrap{width:min(1200px,92%);margin:auto}
-header{
- position:sticky;top:0;z-index:20;
- background:rgba(8,13,36,.94);
+
+a { text-decoration:none;color:inherit; }
+button,input,select { font:inherit; }
+.wrap { width:min(1200px,92%);margin:auto; }
+
+header {
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:rgba(8,13,36,.96);
  backdrop-filter:blur(14px);
  border-bottom:1px solid var(--line);
 }
-.nav{height:75px;display:flex;align-items:center;
- justify-content:space-between;gap:15px}
-.logo{font-size:21px;font-weight:900;letter-spacing:3px}
-.logo span{color:var(--gold)}
-.navlinks{display:flex;gap:20px;font-size:13px;color:var(--muted)}
-.navlinks a:hover{color:var(--gold)}
-.menu{display:none;background:none;color:white;
- border:1px solid var(--line);padding:9px;border-radius:8px}
-.hero{
- min-height:570px;display:flex;align-items:center;
- text-align:center;position:relative;overflow:hidden;
+
+.nav {
+ height:75px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+}
+
+.logo {
+ font-size:21px;
+ font-weight:900;
+ letter-spacing:3px;
+}
+
+.logo span { color:var(--gold); }
+
+.navlinks {
+ display:flex;
+ gap:20px;
+ font-size:13px;
+ color:var(--muted);
+}
+
+.navlinks a:hover { color:var(--gold); }
+
+.menu {
+ display:none;
+ background:none;
+ color:white;
+ border:1px solid var(--line);
+ padding:9px;
+ border-radius:8px;
+}
+
+.hero {
+ min-height:570px;
+ display:flex;
+ align-items:center;
+ text-align:center;
+ position:relative;
+ overflow:hidden;
  background:
  linear-gradient(90deg,rgba(8,13,36,.93),rgba(8,13,36,.55)),
- url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1800") center/cover;
+ url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1800")
+ center/cover;
 }
-.hero:after{
- content:"✦  ✧  ✦";position:absolute;top:35px;
- right:7%;color:var(--gold);font-size:30px;opacity:.8;
+
+.hero-content {
+ max-width:850px;
+ margin:auto;
+ padding:90px 0;
 }
-.hero-content{max-width:850px;margin:auto;padding:90px 0;position:relative}
-.eyebrow{color:var(--gold);letter-spacing:5px;font-size:12px}
-.hero h1{
- font-family:Georgia,serif;font-size:clamp(52px,9vw,100px);
- line-height:1;margin:20px 0;color:var(--gold);
+
+.eyebrow {
+ color:var(--gold);
+ letter-spacing:5px;
+ font-size:12px;
+}
+
+.hero h1 {
+ font-family:Georgia,serif;
+ font-size:clamp(52px,9vw,100px);
+ line-height:1;
+ margin:20px 0;
+ color:var(--gold);
  text-shadow:0 0 35px #8a6c38;
 }
-.hero h2{letter-spacing:4px;font-size:clamp(16px,3vw,25px)}
-.hero p{max-width:620px;margin:20px auto;color:var(--muted)}
-.btn{
- display:inline-block;padding:12px 22px;border-radius:8px;
- font-size:13px;font-weight:bold;cursor:pointer;
- border:1px solid transparent;transition:.2s;
+
+.hero h2 {
+ letter-spacing:4px;
+ font-size:clamp(16px,3vw,25px);
 }
-.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
-.gold{background:linear-gradient(120deg,#ffe7ad,#d7a94d);color:#17162b}
-.outline{border-color:var(--gold);color:var(--gold);background:#101936}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
-section{padding:65px 0}
-.heading{margin-bottom:28px}
-.heading small{color:var(--gold);letter-spacing:4px}
-.heading h2{font-size:34px;margin:5px 0}
-.heading p{color:var(--muted);margin:0}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
-.search{
- flex:1;min-width:210px;padding:13px;border-radius:9px;
- border:1px solid var(--line);background:var(--panel);color:white;
+
+.hero p {
+ max-width:620px;
+ margin:20px auto;
+ color:var(--muted);
 }
-.filters{display:flex;gap:7px;flex-wrap:wrap}
-.filter{
- padding:10px 14px;border:1px solid var(--line);
- background:var(--panel);color:var(--muted);
- border-radius:30px;cursor:pointer;font-size:12px;
+
+.btn {
+ display:inline-block;
+ padding:12px 22px;
+ border-radius:8px;
+ font-size:13px;
+ font-weight:bold;
+ cursor:pointer;
+ border:1px solid transparent;
+ transition:.2s;
 }
-.filter.active{background:var(--gold);color:#17162b}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.card{
+
+.btn:hover { transform:translateY(-3px); }
+
+.gold {
+ background:linear-gradient(120deg,#ffe7ad,#d7a94d);
+ color:#17162b;
+}
+
+.outline {
+ border-color:var(--gold);
+ color:var(--gold);
+ background:#101936;
+}
+
+.actions {
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:28px;
+}
+
+section { padding:65px 0; }
+
+.heading { margin-bottom:28px; }
+
+.heading small {
+ color:var(--gold);
+ letter-spacing:4px;
+}
+
+.heading h2 {
+ font-size:34px;
+ margin:5px 0;
+}
+
+.heading p { color:var(--muted);margin:0; }
+
+.toolbar {
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-bottom:25px;
+}
+
+.search {
+ flex:1;
+ min-width:210px;
+ padding:13px;
+ border-radius:9px;
+ border:1px solid var(--line);
+ background:var(--panel);
+ color:white;
+}
+
+.filters { display:flex;gap:7px;flex-wrap:wrap; }
+
+.filter {
+ padding:10px 14px;
+ border:1px solid var(--line);
+ background:var(--panel);
+ color:var(--muted);
+ border-radius:30px;
+ cursor:pointer;
+ font-size:12px;
+}
+
+.filter.active {
+ background:var(--gold);
+ color:#17162b;
+}
+
+.grid {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:15px;
+}
+
+.card {
  background:linear-gradient(145deg,#1b2850,#101831);
- border:1px solid var(--line);border-radius:14px;
- padding:19px;position:relative;overflow:hidden;
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:19px;
  transition:.25s;
 }
-.card:hover{transform:translateY(-5px);border-color:var(--gold)}
-.card h3{margin:5px 0 8px;font-size:19px}
-.card p{font-size:12px;color:var(--muted);min-height:35px}
-.symbol{font-size:24px;color:var(--gold)}
-.price{
- display:flex;justify-content:space-between;gap:5px;
- border-top:1px solid #344366;padding:9px 0;font-size:12px;
+
+.card:hover {
+ transform:translateY(-5px);
+ border-color:var(--gold);
 }
-.price strong{color:var(--gold)}
-.order{
- width:100%;margin-top:8px;padding:11px;
- border-radius:7px;background:#e9c77e;color:#16162a;
- border:0;font-weight:bold;cursor:pointer;
+
+.card h3 { margin:5px 0 8px;font-size:19px; }
+
+.card p {
+ font-size:12px;
+ color:var(--muted);
+ min-height:35px;
 }
-.order:hover{background:white}
-.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.tag{color:var(--blue);font-size:10px;letter-spacing:3px}
-.service-price{color:var(--gold);font-size:21px;font-weight:bold;margin-top:12px}
-.note{font-size:11px;color:var(--muted)}
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-table{width:100%;border-collapse:collapse;min-width:420px}
-th{background:#c9a6fa;color:#19152e;padding:14px}
-td{padding:13px;text-align:center;border-top:1px solid var(--line)}
-td:first-child{text-align:left}
-td strong{color:var(--gold)}
-select{
- width:100%;padding:10px;background:#101831;color:white;
- border:1px solid var(--line);border-radius:7px;margin:8px 0;
+
+.symbol { font-size:24px;color:var(--gold); }
+
+.price {
+ display:flex;
+ justify-content:space-between;
+ gap:5px;
+ border-top:1px solid #344366;
+ padding:9px 0;
+ font-size:12px;
 }
-.if-total{margin-top:8px;font-size:15px}
-.mabar{
- border:1px solid #8065b1;border-radius:18px;padding:35px;
+
+.price strong { color:var(--gold); }
+
+.order {
+ width:100%;
+ margin-top:8px;
+ padding:11px;
+ border-radius:7px;
+ background:#e9c77e;
+ color:#16162a;
+ border:0;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.order:hover { background:white; }
+
+.order:disabled {
+ opacity:.6;
+ cursor:wait;
+}
+
+.service-grid {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+
+.tag {
+ color:var(--blue);
+ font-size:10px;
+ letter-spacing:3px;
+}
+
+.service-price {
+ color:var(--gold);
+ font-size:21px;
+ font-weight:bold;
+ margin-top:12px;
+}
+
+.table-wrap {
+ overflow-x:auto;
+ border:1px solid var(--line);
+ border-radius:12px;
+}
+
+table {
+ width:100%;
+ border-collapse:collapse;
+ min-width:420px;
+}
+
+th {
+ background:#c9a6fa;
+ color:#19152e;
+ padding:14px;
+}
+
+td {
+ padding:13px;
+ text-align:center;
+ border-top:1px solid var(--line);
+}
+
+td:first-child { text-align:left; }
+
+td strong { color:var(--gold); }
+
+select {
+ width:100%;
+ padding:12px;
+ background:#101831;
+ color:white;
+ border:1px solid var(--line);
+ border-radius:7px;
+ margin:8px 0 15px;
+}
+
+label { font-size:13px; }
+
+.if-total {
+ margin-top:8px;
+ font-size:17px;
+}
+
+.mabar {
+ border:1px solid #8065b1;
+ border-radius:18px;
+ padding:35px;
  background:radial-gradient(circle at 90% 20%,#49366c,#121a3a 65%);
- display:flex;align-items:center;justify-content:space-between;gap:20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
 }
-.mabar h2{color:var(--gold);font-size:30px;margin:5px 0}
-.mabar p{color:var(--muted)}
-.social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.social{
- padding:23px;background:var(--panel);border:1px solid var(--line);
- border-radius:12px;text-align:center;
+
+.mabar h2 {
+ color:var(--gold);
+ font-size:30px;
+ margin:5px 0;
 }
-.social h3{color:var(--gold)}
-.social p{font-size:12px;color:var(--muted)}
-.social a{display:inline-block;margin-top:8px}
-.testimonial{
- border:1px dashed var(--line);padding:35px;text-align:center;
- color:var(--muted);border-radius:12px;
+
+.mabar p { color:var(--muted); }
+
+.social-grid {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:14px;
 }
-footer{background:#050918;border-top:1px solid var(--line);padding:35px 0}
-.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer p{font-size:12px;color:var(--muted)}
-.footer-links{display:flex;gap:15px;flex-wrap:wrap;font-size:12px}
-.footer-links a:hover{color:var(--gold)}
-.empty{display:none;color:var(--muted);padding:20px;text-align:center}
-@media(max-width:900px){
- .grid{grid-template-columns:repeat(2,1fr)}
- .service-grid{grid-template-columns:repeat(2,1fr)}
+
+.social {
+ padding:23px;
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:12px;
+ text-align:center;
 }
-@media(max-width:600px){
- .nav{height:65px}.menu{display:block}
- .navlinks{display:none;position:absolute;top:65px;left:0;right:0;
- background:#080d24;padding:20px;flex-direction:column}
- .navlinks.open{display:flex}
- .hero{min-height:490px}
- section{padding:45px 0}
- .grid,.service-grid,.social-grid{grid-template-columns:1fr}
- .mabar{display:block;padding:23px}
- .heading h2{font-size:28px}
+
+.social h3 { color:var(--gold); }
+
+.social p {
+ font-size:12px;
+ color:var(--muted);
+}
+
+.social a { display:inline-block;margin-top:8px; }
+
+.testimonial {
+ border:1px dashed var(--line);
+ padding:35px;
+ text-align:center;
+ color:var(--muted);
+ border-radius:12px;
+}
+
+.empty {
+ display:none;
+ color:var(--muted);
+ padding:20px;
+ text-align:center;
+}
+
+footer {
+ background:#050918;
+ border-top:1px solid var(--line);
+ padding:35px 0;
+}
+
+.footer-row {
+ display:flex;
+ justify-content:space-between;
+ gap:20px;
+ flex-wrap:wrap;
+}
+
+footer p {
+ font-size:12px;
+ color:var(--muted);
+}
+
+.footer-links {
+ display:flex;
+ gap:15px;
+ flex-wrap:wrap;
+ font-size:12px;
+}
+
+.footer-links a:hover { color:var(--gold); }
+
+@media(max-width:900px) {
+ .grid { grid-template-columns:repeat(2,1fr); }
+ .service-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:600px) {
+ .nav { height:65px; }
+ .menu { display:block; }
+
+ .navlinks {
+  display:none;
+  position:absolute;
+  top:65px;
+  left:0;
+  right:0;
+  background:#080d24;
+  padding:20px;
+  flex-direction:column;
+ }
+
+ .navlinks.open { display:flex; }
+ .hero { min-height:490px; }
+ section { padding:45px 0; }
+
+ .grid,.service-grid,.social-grid {
+  grid-template-columns:1fr;
+ }
+
+ .mabar { display:block;padding:23px; }
+ .heading h2 { font-size:28px; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
  <div class="wrap nav">
   <a href="#home" class="logo">✦ PRIANZ <span>STORE</span></a>
-  <button class="menu" id="menu">☰</button>
+  <button class="menu" id="menu" type="button">☰</button>
+
   <nav class="navlinks" id="navlinks">
    <a href="#home">Home</a>
    <a href="#explore">Eksplorasi</a>
@@ -177,15 +465,17 @@ footer p{font-size:12px;color:var(--muted)}
 </header>
 
 <main>
+
 <section class="hero" id="home">
  <div class="wrap hero-content">
   <div class="eyebrow">✧ PREMIUM GAMING SERVICES ✧</div>
   <h1>PRIANZ</h1>
   <h2>GENSHIN IMPACT SERVICES</h2>
   <p>Jelajahi dunia Teyvat tanpa batas. Serahkan kebutuhan eksplorasi, quest, dan farming kepada PRIANZ STORE.</p>
+
   <div class="actions">
    <a href="#explore" class="btn gold">JELAJAHI LAYANAN</a>
-   <a href="https://wa.me/6289670331166" class="btn outline" target="_blank">HUBUNGI ADMIN</a>
+   <a href="https://wa.me/6289670331166" class="btn outline" target="_blank" rel="noopener">HUBUNGI ADMIN</a>
   </div>
  </div>
 </section>
@@ -195,10 +485,12 @@ footer p{font-size:12px;color:var(--muted)}
   <div class="heading">
    <small>✦ PRICE LIST 01</small>
    <h2>Eksplorasi Region</h2>
-   <p>Pilih region dan jenis pengerjaan yang kamu inginkan.</p>
+   <p>Pilih region dan jenis pengerjaan.</p>
   </div>
+
   <div class="toolbar">
    <input class="search" id="search" placeholder="Cari region atau layanan...">
+
    <div class="filters">
     <button class="filter active" data-filter="all">Semua</button>
     <button class="filter" data-filter="explore">Eksplorasi</button>
@@ -207,80 +499,91 @@ footer p{font-size:12px;color:var(--muted)}
     <button class="filter" data-filter="primo">IF / Primo</button>
    </div>
   </div>
+
   <div class="grid" id="catalog">
 
    <article class="card searchable" data-category="explore" data-name="mondstadt">
-    <div class="symbol">✧</div><h3>Mondstadt</h3>
+    <div class="symbol">✧</div>
+    <h3>Mondstadt</h3>
     <p>Eksplorasi wilayah Mondstadt.</p>
     <div class="price"><span>Per Area</span><strong>Rp30.000</strong></div>
-    <button class="order" data-order="Eksplorasi Mondstadt - Per Area Rp30.000">Pesan Per Area</button>
+    <button class="order" data-item="mondstadt_area">PESAN PER AREA</button>
     <div class="price"><span>Per Region</span><strong>Rp250.000</strong></div>
-    <button class="order" data-order="Eksplorasi Mondstadt - Per Region Rp250.000">Pesan Per Region</button>
+    <button class="order" data-item="mondstadt_region">PESAN PER REGION</button>
    </article>
 
    <article class="card searchable" data-category="explore" data-name="liyue">
-    <div class="symbol">✧</div><h3>Liyue</h3>
+    <div class="symbol">✧</div>
+    <h3>Liyue</h3>
     <p>Termasuk Chasm dan Chenyu Vale.</p>
     <div class="price"><span>Per Area</span><strong>Rp40.000</strong></div>
-    <button class="order" data-order="Eksplorasi Liyue - Per Area Rp40.000">Pesan Per Area</button>
+    <button class="order" data-item="liyue_area">PESAN PER AREA</button>
     <div class="price"><span>Per Region</span><strong>Rp550.000</strong></div>
-    <button class="order" data-order="Eksplorasi Liyue - Per Region Rp550.000">Pesan Per Region</button>
+    <button class="order" data-item="liyue_region">PESAN PER REGION</button>
    </article>
 
    <article class="card searchable" data-category="explore" data-name="inazuma">
-    <div class="symbol">✧</div><h3>Inazuma</h3>
+    <div class="symbol">✧</div>
+    <h3>Inazuma</h3>
     <p>Termasuk Enkanomiya.</p>
     <div class="price"><span>Per Area</span><strong>Rp45.000</strong></div>
-    <button class="order" data-order="Eksplorasi Inazuma - Per Area Rp45.000">Pesan Per Area</button>
+    <button class="order" data-item="inazuma_area">PESAN PER AREA</button>
     <div class="price"><span>Per Region</span><strong>Rp450.000</strong></div>
-    <button class="order" data-order="Eksplorasi Inazuma - Per Region Rp450.000">Pesan Per Region</button>
+    <button class="order" data-item="inazuma_region">PESAN PER REGION</button>
    </article>
 
    <article class="card searchable" data-category="explore" data-name="sumeru">
-    <div class="symbol">✧</div><h3>Sumeru</h3>
+    <div class="symbol">✧</div>
+    <h3>Sumeru</h3>
     <p>Forest dan Desert.</p>
     <div class="price"><span>Per Area</span><strong>Rp65.000</strong></div>
-    <button class="order" data-order="Eksplorasi Sumeru - Per Area Rp65.000">Pesan Per Area</button>
+    <button class="order" data-item="sumeru_area">PESAN PER AREA</button>
     <div class="price"><span>Per Region</span><strong>Rp900.000</strong></div>
-    <button class="order" data-order="Eksplorasi Sumeru - Per Region Rp900.000">Pesan Per Region</button>
+    <button class="order" data-item="sumeru_region">PESAN PER REGION</button>
    </article>
 
    <article class="card searchable" data-category="explore" data-name="fontaine">
-    <div class="symbol">✧</div><h3>Fontaine</h3>
+    <div class="symbol">✧</div>
+    <h3>Fontaine</h3>
     <p>Eksplorasi wilayah Fontaine.</p>
     <div class="price"><span>Per Area</span><strong>Rp60.000</strong></div>
-    <button class="order" data-order="Eksplorasi Fontaine - Per Area Rp60.000">Pesan Per Area</button>
+    <button class="order" data-item="fontaine_area">PESAN PER AREA</button>
     <div class="price"><span>Per Region</span><strong>Rp750.000</strong></div>
-    <button class="order" data-order="Eksplorasi Fontaine - Per Region Rp750.000">Pesan Per Region</button>
+    <button class="order" data-item="fontaine_region">PESAN PER REGION</button>
    </article>
 
    <article class="card searchable" data-category="explore" data-name="natlan">
-    <div class="symbol">✧</div><h3>Natlan</h3>
+    <div class="symbol">✧</div>
+    <h3>Natlan</h3>
     <p>Eksplorasi wilayah Natlan.</p>
     <div class="price"><span>Per Area</span><strong>Rp65.000</strong></div>
-    <button class="order" data-order="Eksplorasi Natlan - Per Area Rp65.000">Pesan Per Area</button>
+    <button class="order" data-item="natlan_area">PESAN PER AREA</button>
     <div class="price"><span>Per Region</span><strong>Rp800.000</strong></div>
-    <button class="order" data-order="Eksplorasi Natlan - Per Region Rp800.000">Pesan Per Region</button>
+    <button class="order" data-item="natlan_region">PESAN PER REGION</button>
    </article>
 
    <article class="card searchable" data-category="explore" data-name="nod-krai">
-    <div class="symbol">✧</div><h3>Nod-Krai</h3>
+    <div class="symbol">✧</div>
+    <h3>Nod-Krai</h3>
     <p>Eksplorasi wilayah Nod-Krai.</p>
     <div class="price"><span>Per Area</span><strong>Rp55.000</strong></div>
-    <button class="order" data-order="Eksplorasi Nod-Krai - Per Area Rp55.000">Pesan Per Area</button>
+    <button class="order" data-item="nodkrai_area">PESAN PER AREA</button>
     <div class="price"><span>Per Region</span><strong>Rp650.000</strong></div>
-    <button class="order" data-order="Eksplorasi Nod-Krai - Per Region Rp650.000">Pesan Per Region</button>
+    <button class="order" data-item="nodkrai_region">PESAN PER REGION</button>
    </article>
 
    <article class="card searchable" data-category="explore" data-name="snezhnaya">
-    <div class="symbol">✧</div><h3>Snezhnaya</h3>
+    <div class="symbol">✧</div>
+    <h3>Snezhnaya</h3>
     <p>Eksplorasi wilayah Snezhnaya.</p>
     <div class="price"><span>Per Area</span><strong>Rp55.000</strong></div>
-    <button class="order" data-order="Eksplorasi Snezhnaya - Per Area Rp55.000">Pesan Per Area</button>
+    <button class="order" data-item="snezhnaya_area">PESAN PER AREA</button>
     <div class="price"><span>Per Region</span><strong>Rp450.000</strong></div>
-    <button class="order" data-order="Eksplorasi Snezhnaya - Per Region Rp450.000">Pesan Per Region</button>
+    <button class="order" data-item="snezhnaya_region">PESAN PER REGION</button>
    </article>
+
   </div>
+
   <div class="empty" id="empty">Layanan tidak ditemukan.</div>
  </div>
 </section>
@@ -292,43 +595,57 @@ footer p{font-size:12px;color:var(--muted)}
    <h2>Quest & Daily Services</h2>
    <p>Pilih layanan sesuai progres akun Genshin Impact.</p>
   </div>
+
   <div class="service-grid">
+
    <article class="card searchable" data-category="quest" data-name="archon quest">
-    <div class="tag">QUEST SERVICE</div><h3>Archon Quest</h3>
+    <div class="tag">QUEST SERVICE</div>
+    <h3>Archon Quest</h3>
     <p>Pengerjaan berdasarkan chapter dan progres akun.</p>
     <div class="service-price">Rp15.000–30.000</div>
-    <button class="order" data-order="Archon Quest Rp15.000-30.000. Saya ingin konfirmasi chapter dan harga.">PESAN SEKARANG</button>
+    <button class="order" data-wa="Archon Quest">KONFIRMASI & PESAN</button>
    </article>
+
    <article class="card searchable" data-category="quest" data-name="story quest">
-    <div class="tag">QUEST SERVICE</div><h3>Story Quest</h3>
+    <div class="tag">QUEST SERVICE</div>
+    <h3>Story Quest</h3>
     <p>Pengerjaan Story Quest karakter.</p>
     <div class="service-price">Rp10.000–25.000</div>
-    <button class="order" data-order="Story Quest Rp10.000-25.000. Saya ingin konfirmasi quest dan harga.">PESAN SEKARANG</button>
+    <button class="order" data-wa="Story Quest">KONFIRMASI & PESAN</button>
    </article>
+
    <article class="card searchable" data-category="quest" data-name="world quest">
-    <div class="tag">QUEST SERVICE</div><h3>World Quest</h3>
+    <div class="tag">QUEST SERVICE</div>
+    <h3>World Quest</h3>
     <p>Pengerjaan World Quest sesuai permintaan.</p>
     <div class="service-price">Rp10.000–25.000</div>
-    <button class="order" data-order="World Quest Rp10.000-25.000. Saya ingin konfirmasi quest dan harga.">PESAN SEKARANG</button>
+    <button class="order" data-wa="World Quest">KONFIRMASI & PESAN</button>
    </article>
+
    <article class="card searchable" data-category="daily" data-name="harian daily resin">
-    <div class="tag">DAILY & RESIN</div><h3>Harian</h3>
+    <div class="tag">DAILY & RESIN</div>
+    <h3>Harian</h3>
     <p>Layanan harian akun.</p>
     <div class="service-price">Rp5.000</div>
-    <button class="order" data-order="Daily & Resin Harian Rp5.000">PESAN SEKARANG</button>
+    <button class="order" data-item="daily">PESAN SEKARANG</button>
    </article>
+
    <article class="card searchable" data-category="daily" data-name="mingguan daily resin">
-    <div class="tag">DAILY & RESIN</div><h3>Mingguan</h3>
+    <div class="tag">DAILY & RESIN</div>
+    <h3>Mingguan</h3>
     <p>Paket layanan mingguan.</p>
     <div class="service-price">Rp30.000</div>
-    <button class="order" data-order="Daily & Resin Mingguan Rp30.000">PESAN SEKARANG</button>
+    <button class="order" data-item="weekly">PESAN SEKARANG</button>
    </article>
+
    <article class="card searchable" data-category="daily" data-name="bulanan daily resin">
-    <div class="tag">DAILY & RESIN</div><h3>Bulanan</h3>
+    <div class="tag">DAILY & RESIN</div>
+    <h3>Bulanan</h3>
     <p>Paket layanan bulanan.</p>
     <div class="service-price">Rp100.000</div>
-    <button class="order" data-order="Daily & Resin Bulanan Rp100.000">PESAN SEKARANG</button>
+    <button class="order" data-item="monthly">PESAN SEKARANG</button>
    </article>
+
   </div>
  </div>
 </section>
@@ -340,9 +657,12 @@ footer p{font-size:12px;color:var(--muted)}
    <h2>Farming IF / Primo</h2>
    <p>Pilih jumlah 1–150 IF dan tipe layanan Low atau High.</p>
   </div>
+
   <div class="table-wrap">
    <table>
-    <thead><tr><th>Jumlah</th><th>Low</th><th>High</th></tr></thead>
+    <thead>
+     <tr><th>Jumlah</th><th>Low</th><th>High</th></tr>
+    </thead>
     <tbody>
      <tr><td>1 IF</td><td>Rp3.000</td><td>Rp5.000</td></tr>
      <tr><td>10 IF</td><td>Rp30.000</td><td>Rp50.000</td></tr>
@@ -352,17 +672,27 @@ footer p{font-size:12px;color:var(--muted)}
     </tbody>
    </table>
   </div>
+
   <div class="card" style="margin-top:20px">
    <h3>Pesan Farming IF / Primo</h3>
+
    <label for="ifQty">Jumlah IF (1–150)</label>
    <select id="ifQty"></select>
+
    <label for="ifType">Tipe layanan</label>
    <select id="ifType">
     <option value="Low">Low (Rp3.000 / IF)</option>
     <option value="High">High (Rp5.000 / IF)</option>
    </select>
-   <div class="price if-total"><span>Total harga</span><strong id="ifTotal">Rp3.000</strong></div>
-   <button class="order" id="ifOrder">PESAN FARMING IF / PRIMO</button>
+
+   <div class="price if-total">
+    <span>Total harga</span>
+    <strong id="ifTotal">Rp3.000</strong>
+   </div>
+
+   <button class="order" id="ifOrder" type="button">
+    PESAN FARMING IF / PRIMO
+   </button>
   </div>
  </div>
 </section>
@@ -383,7 +713,12 @@ footer p{font-size:12px;color:var(--muted)}
 
 <section id="testimonials">
  <div class="wrap">
-  <div class="heading"><small>✦ CUSTOMER EXPERIENCE</small><h2>Testimoni</h2><p>Dokumentasi pengalaman pelanggan PRIANZ STORE.</p></div>
+  <div class="heading">
+   <small>✦ CUSTOMER EXPERIENCE</small>
+   <h2>Testimoni</h2>
+   <p>Dokumentasi pengalaman pelanggan PRIANZ STORE.</p>
+  </div>
+
   <div class="testimonial">
    <h3>TESTIMONI PELANGGAN</h3>
    <p>Area ini siap diisi screenshot testimoni asli dari pelanggan.</p>
@@ -393,19 +728,43 @@ footer p{font-size:12px;color:var(--muted)}
 
 <section id="social">
  <div class="wrap">
-  <div class="heading"><small>✦ FOLLOW OUR JOURNEY</small><h2>Connect With Us</h2><p>Ikuti media sosial dan dapatkan informasi terbaru.</p></div>
+  <div class="heading">
+   <small>✦ FOLLOW OUR JOURNEY</small>
+   <h2>Connect With Us</h2>
+   <p>Ikuti media sosial dan dapatkan informasi terbaru.</p>
+  </div>
+
   <div class="social-grid">
-   <div class="social"><h3>WhatsApp</h3><p>Hubungi admin untuk pemesanan.</p><a class="btn gold" href="https://wa.me/6289670331166" target="_blank">CHAT ADMIN</a></div>
-   <div class="social"><h3>TikTok</h3><p>Konten dan aktivitas PRIANZ STORE.</p><a class="btn outline" href="https://www.tiktok.com/@prianz__" target="_blank">FOLLOW TIKTOK</a></div>
-   <div class="social"><h3>WhatsApp Channel</h3><p>Update promo dan informasi pengerjaan.</p><a class="btn outline" href="https://whatsapp.com/channel/0029Vb8UDnD42DcoHCwJYw1l" target="_blank">IKUTI CHANNEL</a></div>
+   <div class="social">
+    <h3>WhatsApp</h3>
+    <p>Hubungi admin untuk pemesanan.</p>
+    <a class="btn gold" href="https://wa.me/6289670331166" target="_blank" rel="noopener">CHAT ADMIN</a>
+   </div>
+
+   <div class="social">
+    <h3>TikTok</h3>
+    <p>Konten dan aktivitas PRIANZ STORE.</p>
+    <a class="btn outline" href="https://www.tiktok.com/@prianz__" target="_blank" rel="noopener">FOLLOW TIKTOK</a>
+   </div>
+
+   <div class="social">
+    <h3>WhatsApp Channel</h3>
+    <p>Update promo dan informasi pengerjaan.</p>
+    <a class="btn outline" href="https://whatsapp.com/channel/0029Vb8UDnD42DcoHCwJYw1l" target="_blank" rel="noopener">IKUTI CHANNEL</a>
+   </div>
   </div>
  </div>
 </section>
+
 </main>
 
 <footer>
  <div class="wrap footer-row">
-  <div><div class="logo">✦ PRIANZ <span>STORE</span></div><p>Premium Gaming Services</p></div>
+  <div>
+   <div class="logo">✦ PRIANZ <span>STORE</span></div>
+   <p>Premium Gaming Services</p>
+  </div>
+
   <div class="footer-links">
    <a href="#explore">Price List</a>
    <a href="https://sociabuzz.com/prianz/tribe" target="_blank">Sociabuzz</a>
@@ -413,59 +772,68 @@ footer p{font-size:12px;color:var(--muted)}
    <a href="https://whatsapp.com/channel/0029Vb8UDnD42DcoHCwJYw1l" target="_blank">WhatsApp Channel</a>
   </div>
  </div>
- <div class="wrap"><p>© <span id="year"></span> PRIANZ STORE. Seluruh harga dikonfirmasi admin sebelum pengerjaan. PRIANZ STORE merupakan layanan independen.</p></div>
+
+ <div class="wrap">
+  <p>© <span id="year"></span> PRIANZ STORE. Seluruh harga dikonfirmasi admin sebelum pengerjaan. PRIANZ STORE merupakan layanan independen.</p>
+ </div>
 </footer>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const WA = "6289670331166";
+document.addEventListener("DOMContentLoaded", () => {
 
-  // Pesan lewat WhatsApp (untuk Quest yang harganya perlu dikonfirmasi)
-  function sendOrder(detail) {
-    const message =
-      "Halo PRIANZ STORE!\n\n" +
-      "Saya ingin memesan:\n" +
-      detail +
-      "\n\nMohon konfirmasi pesanan saya.";
+ const WA = "6289670331166";
 
-    window.location.href =
-      "https://wa.me/" + WA + "?text=" + encodeURIComponent(message);
-  }
+ // Tahun footer
+ document.getElementById("year").textContent =
+   new Date().getFullYear();
 
-  // Bayar lewat Midtrans
-  async function bayar(order) {
-    const nama = prompt("Nama kamu:");
-    if (!nama) return;
-    const wa = prompt("Nomor WhatsApp:");
-    if (!wa) return;
+ // Menu HP
+ const menu = document.getElementById("menu");
+ const nav = document.getElementById("navlinks");
 
-    try {
-      const r = await fetch("/api/create-payment", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...order, nama, wa })
-      });
-      const data = await r.json();
-      if (!data.redirect_url) {
-        throw new Error(data.error || (data.error_messages || []).join(", ") || "Transaksi gagal dibuat");
-      }
-      window.location.href = data.redirect_url;
-    } catch (e) {
-      alert("Gagal: " + e.message);
-    }
-  }
+ menu.addEventListener("click", () => {
+   nav.classList.toggle("open");
+ });
 
-  // Tombol pemesanan layanan
-  document.querySelectorAll("[data-order]").forEach(function(button) {
-    button.addEventListener("click", function() {
-      const detail = button.getAttribute("data-order");
-      if (detail.includes("konfirmasi")) return sendOrder(detail);
-      bayar({ item: detail.replace(/ Rp[\d.]+$/, "") });
-    });
-  });
+ nav.querySelectorAll("a").forEach(link => {
+   link.addEventListener("click", () => {
+     nav.classList.remove("open");
+   });
+ });
 
-  // Pemesanan IF / Primo (1 - 150)
-  const ifQty = document.getElementById("ifQty");
-  const ifType = document.getElementById("ifType");
-  const ifTotal = document.getElementById("ifTotal");
-  const harga
+ // Pencarian dan filter
+ const search = document.getElementById("search");
+ const cards = document.querySelectorAll(".searchable");
+ const filters = document.querySelectorAll(".filter");
+ const empty = document.getElementById("empty");
+
+ let activeFilter = "all";
+
+ function filterCards() {
+   const keyword = search.value.toLowerCase();
+   let visible = 0;
+
+   cards.forEach(card => {
+     const name = card.dataset.name || "";
+     const category = card.dataset.category;
+
+     const matches =
+       (activeFilter === "all" ||
+        category === activeFilter) &&
+       (name.includes(keyword) ||
+        card.textContent.toLowerCase().includes(keyword));
+
+     card.style.display = matches ? "" : "none";
+
+     if (matches) visible++;
+   });
+
+   empty.style.display = visible ? "none" : "block";
+ }
+
+ search.addEventListener("input", filterCards);
+
+ filters.forEach(button => {
+   button.addEventListener("click", () => {
+     filters.forEach(b => b.classList.remove("active"));
+     button.classList.add("active");
